@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini CRM</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="main.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Mini CRM</h1>
+            <nav>
+                <button id="loginBtn" class="nav-btn" onclick="openLoginModal()">Logowanie</button>
+                <button id="registerBtn" class="nav-btn" onclick="openRegisterModal()">Rejestracja</button>
+                <button id="userMenuBtn" class="nav-btn" style="display: none;"><span id="username"></span> ▼</button>
+                <button id="logoutBtn" class="nav-btn" style="display: none;" onclick="logout()">Wyloguj</button>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div id="loginModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+                <h2>Logowanie</h2>
+                <form id="loginForm">
+                    <div class="form-group"><label>Username:</label><input type="text" id="loginUsername" required></div>
+                    <div class="form-group"><label>Hasło:</label><input type="password" id="loginPassword" required></div>
+                    <button type="submit" class="btn-primary">Zaloguj się</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="registerModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeRegisterModal()">&times;</button>
+                <h2>Rejestracja</h2>
+                <form id="registerForm">
+                    <div class="form-group"><label>Username:</label><input type="text" id="regUsername" required></div>
+                    <div class="form-group"><label>Email:</label><input type="email" id="regEmail" required></div>
+                    <div class="form-group"><label>Hasło:</label><input type="password" id="regPassword" required></div>
+                    <button type="submit" class="btn-primary">Zarejestruj się</button>
+                </form>
+            </div>
+        </div>
+        <section id="authSection" class="auth-section">
+            <div class="welcome-box">
+                <h2>Witaj w Mini CRM</h2>
+                <p>Zaloguj się lub zarejestruj, aby zarządzać swoimi kontaktami.</p>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="openLoginModal()">Zaloguj się</button>
+                    <button class="btn-secondary" onclick="openRegisterModal()">Zarejestruj się</button>
+                </div>
+            </div>
+        </section>
+        <section id="appSection" style="display: none;">
+            <div class="container">
+                <section class="app-section">
+                    <h2>Dodaj nowego klienta</h2>
+                    <form id="addCustomerForm">
+                        <div class="form-row">
+                            <div class="form-group"><label>Imię:</label><input type="text" id="firstName" required></div>
+                            <div class="form-group"><label>Nazwisko:</label><input type="text" id="lastName" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Email:</label><input type="email" id="email" required></div>
+                            <div class="form-group"><label>Telefon:</label><input type="tel" id="phone"></div>
+                        </div>
+                        <button type="submit" class="btn-primary">Dodaj klienta</button>
+                    </form>
+                </section>
+                <section class="app-section">
+                    <h2>Wyszukaj klientów</h2>
+                    <form id="searchForm">
+                        <div class="form-group">
+                            <label>Wyszukaj po nazwisku:</label>
+                            <div class="search-group">
+                                <input type="text" id="searchLastName" placeholder="Wpisz nazwisko...">
+                                <button type="submit" class="btn-secondary">Szukaj</button>
+                                <button type="button" class="btn-secondary" onclick="loadAllCustomers()">Wyświetl wszystkich</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+                <section class="app-section">
+                    <h2>Twoi klienci</h2>
+                    <div id="results"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Simon Flins</p>
+    </footer>
+</body>
+</html>
